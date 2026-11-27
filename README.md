@@ -6,7 +6,7 @@
 
 # claudialbombin.github.io
 
-My personal portfolio: thirteen projects in quantitative modelling, simulation and software, each with its own page that states the question, the method, the numbers and the limitations. It is bilingual (English and Spanish) and runs as a single static HTML file on GitHub Pages.
+My personal portfolio: seventeen projects in quantitative modelling, simulation and software, each with its own page that states the question, the method, the numbers and the limitations. It is bilingual (English and Spanish) and runs as a single static HTML file on GitHub Pages.
 
 The projects themselves live in their own repositories. This repo is only the site; for the project list, see the [live site](https://claudialbombin.github.io/#/works) or my [GitHub profile](https://github.com/claudialbombin).
 
