@@ -128,7 +128,14 @@ main{padding-top:calc(96px + env(safe-area-inset-top,0px))}
 .t1{left:4%; top:6%} .t2{right:3%; top:12%} .t3{left:0%; bottom:6%} .t4{left:34%; bottom:0%} .t5{right:6%; bottom:14%} .t6{left:20%; top:0%}
 .t6,.t4{display:none}
 @media (min-width:900px){.t6,.t4{display:block}}
-.bio p{margin:0 0 .7em}
+.bio{padding-top:clamp(80px,12vw,170px)}
+.bio-lead{font:400 clamp(2.2rem,5vw,4.4rem)/1.04 var(--serif); letter-spacing:-.02em; max-width:17em; margin:0}
+.bio-lead em{color:var(--accent)}
+.bio-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,5vw,80px); margin-top:clamp(48px,7vw,100px); padding-top:22px; border-top:1px solid var(--ink)}
+.bio-k{display:block; color:var(--mute); margin-bottom:18px}
+.bio-grid p{margin:0; font:400 clamp(1.25rem,1.9vw,1.65rem)/1.38 var(--serif); max-width:30em}
+.bio-q{margin:clamp(64px,9vw,130px) auto 0; max-width:19em; text-align:center; font:italic 400 clamp(2rem,4.6vw,3.9rem)/1.06 var(--serif); letter-spacing:-.02em}
+@media (max-width:760px){.bio-grid{grid-template-columns:1fr}}
 .rows{margin:0; padding:0; list-style:none; border-top:1px solid var(--ink)}
 .rows li{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 24px; align-items:baseline; padding-block:20px; border-bottom:1px solid var(--line)}
 .rows .nm{font:400 clamp(1.8rem,3.4vw,2.8rem)/1.05 var(--serif); letter-spacing:-.015em}
@@ -186,8 +193,14 @@ main{padding-top:calc(96px + env(safe-area-inset-top,0px))}
 .rows .rl{display:block}
 .rows .ds{grid-column:1/-1; color:var(--mute); font-size:.95rem; max-width:62ch}
 .tile-img{display:block; width:100%; aspect-ratio:4/5; object-fit:cover}
+.tile-img.wide{aspect-ratio:4/3}
 .tile[data-photo]{background:var(--paper)}
 .t1{width:clamp(120px,15vw,220px)} .t3{width:clamp(120px,15vw,220px)}
+.strip{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,1.6vw,20px); margin-top:clamp(28px,4vw,48px)}
+.strip.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.strip [data-photo]{aspect-ratio:4/5; border-radius:12px; overflow:hidden; background:var(--paper); margin:0}
+.strip img{display:block; width:100%; height:100%; object-fit:cover}
+@media (max-width:720px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))} .strip.s3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 clamp(28px,4vw,48px)}
 .chip{border:1px solid var(--ink); border-radius:999px; padding:10px 16px}
 .chip:hover,.chip[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
@@ -938,6 +951,7 @@ var P = [
       '<div class="cap"><span class="mono idx">' + idx(i) + '</span><span class="mono">' + p.name + '</span></div><p class="sub">' + L(p.short) + '</p></a>';
   }
   function fmtDate(d) { var m = +d.slice(5, 7) - 1; return (lang === 'es' ? ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])[m] + ' ' + d.slice(0, 4); }
+  function strip(list, cls) { return '<div class="strip' + (cls ? ' ' + cls : '') + '">' + list.map(function (x) { return '<figure data-photo>' + img('assets/' + x[0] + '.jpg', x[1]) + '</figure>'; }).join('') + '</div>'; }
   function img(src, alt, cls) { return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + src + '" alt="' + alt + '" decoding="async" onerror="var t=this.closest(\'[data-photo]\');if(t)t.remove()">'; }
 
   var T = {
@@ -980,8 +994,10 @@ var P = [
     worksIntro: { en: 'Simulation, stochastic modelling and software, from coursework to things I built because I wanted them to exist. Every project has its own page with the question, the method and the numbers.', es: 'Simulación, modelado estocástico y software, desde trabajos de clase hasta cosas que hice porque quería que existieran. Cada proyecto tiene su propia página con la pregunta, el método y las cifras.' },
     f_all: { en: 'All', es: 'Todos' }, f_quant: { en: 'Quant & simulation', es: 'Cuantitativo y simulación' }, f_software: { en: 'Software', es: 'Software' }, f_study: { en: 'Coursework', es: 'Estudios' },
     also: { en: 'Also on GitHub', es: 'También en GitHub' },
-    bio1: { en: 'I’m Claudia Lopez, a Spanish student of Mathematical Engineering and Artificial Intelligence at ICAI and of the 42 Madrid cursus.', es: 'Soy Claudia Lopez, estudiante española de Ingeniería Matemática e Inteligencia Artificial en ICAI y del cursus de 42 Madrid.' },
-    bio2: { en: 'Before the code there was debate: academic and British Parliamentary rounds, mentoring with Technovation Girls and a U.S. Embassy program, and the cost report for a Formula Student team. It is all the same exercise: build the case, then find where it breaks.', es: 'Antes del código estuvo el debate: rondas académicas y de British Parliamentary, mentoría con Technovation Girls y con un programa de la Embajada de EE. UU., y el cost report de un equipo de Formula Student. Todo es el mismo ejercicio: construir el caso y buscar dónde se rompe.' },
+    bio1: { en: 'I’m <em>Claudia Lopez</em>, a Spanish student of Mathematical Engineering and Artificial Intelligence at ICAI and of the 42 Madrid cursus.', es: 'Soy <em>Claudia Lopez</em>, estudiante española de Ingeniería Matemática e Inteligencia Artificial en ICAI y del cursus de 42 Madrid.' },
+    bio2: { en: 'Before the code there was debate: academic and British Parliamentary rounds, mentoring with Technovation Girls and a U.S. Embassy program, and the cost report for a Formula Student team.', es: 'Antes del código estuvo el debate: rondas académicas y de British Parliamentary, mentoría con Technovation Girls y con un programa de la Embajada de EE. UU., y el cost report de un equipo de Formula Student.' },
+    bioK1: { en: 'Before the code', es: 'Antes del código' }, bioK2: { en: 'Now', es: 'Ahora' },
+    bioQ: { en: 'It is all the same exercise: build the case, then find where it breaks.', es: 'Todo es el mismo ejercicio: construir el caso y buscar dónde se rompe.' },
     bio3: { en: 'Lately that means stochastic models for finance (Monte Carlo, Markov decision processes, filtering), optimisation under real-world rules (hospital duty rosters as a mixed-integer program), data pipelines in SQL, and the small tools I build because I want them to exist.', es: 'Últimamente eso significa modelos estocásticos para finanzas (Monte Carlo, procesos de decisión de Markov, filtrado), optimización con reglas del mundo real (cuadrantes de guardias hospitalarias como programa entero mixto), pipelines de datos en SQL y las pequeñas herramientas que construyo porque quiero que existan.' },
     howH: { en: 'How I work', es: 'Cómo trabajo' },
     how: [
@@ -1045,7 +1061,7 @@ var P = [
       slashes() +
       '<section class="sec" style="padding-top:0"><div class="sec-h"><h3 class="h3">' + L(T.lab) + '</h3></div>' + simHTML() + '<p class="note">' + L(T.play) + '</p></section>' +
       slashes() +
-      '<section class="two"><div class="photo" data-photo>' + img('assets/speaking.jpg', 'Claudia Lopez speaking at a lectern') + '<span class="mono photo-cap">' + L(T.speakCap) + '</span></div><div><h3 class="h3">' + L(T.speakH) + '</h3><p class="big-p">' + L(T.speakP) + '</p></div></section>' +
+      '<section class="two"><div class="photo" data-photo>' + img('assets/speaking.jpg', 'Claudia Lopez speaking at a lectern at Universidad Pontificia Comillas') + '<span class="mono photo-cap">' + L(T.speakCap) + '</span></div><div><h3 class="h3">' + L(T.speakH) + '</h3><p class="big-p">' + L(T.speakP) + '</p></div></section>' +
       slashes() +
       '<section class="cols"><div><h3 class="h3" style="margin-bottom:26px">' + L(T.nowH) + '</h3><ul class="rows">' + now + '</ul></div><div><h3 class="h3" style="margin-bottom:26px">' + L(T.recentH) + '</h3><ul class="rows" id="recent">' + recent + '</ul><p class="mono muted" id="recent-upd" style="margin:12px 0 0">' + L(T.updated) + ' · ' + fmtDate(RECENT[0].d) + '</p></div></section>' +
       slashes() +
@@ -1066,25 +1082,27 @@ var P = [
 
   function aboutView() {
     var words = (lang === 'es' ? T.wordsEs : T.words).join('<br>');
-    var tiles = '<div class="tile t1" data-photo>' + img('assets/portrait.jpg', '', 'tile-img') + '</div><div class="tile t3" data-photo>' + img('assets/speaking.jpg', '', 'tile-img') + '</div>' +
-      ['option', 'qubo', 'pause', 'lorenz'].map(function (a, i) { return '<div class="tile t' + [2, 4, 5, 6][i] + '"><canvas data-art="' + a + '" data-seed="' + (i + 3) + '" aria-hidden="true"></canvas></div>'; }).join('');
+    var tiles = '<div class="tile t1" data-photo>' + img('assets/about-gallery.jpg', '', 'tile-img') + '</div><div class="tile t3" data-photo>' + img('assets/about-stairs.jpg', '', 'tile-img') + '</div><div class="tile t5" data-photo>' + img('assets/about-headshot.jpg', '', 'tile-img') + '</div>' +
+      ['option', 'qubo', 'lorenz'].map(function (a, i) { return '<div class="tile t' + [2, 4, 6][i] + '"><canvas data-art="' + a + '" data-seed="' + (i + 3) + '" aria-hidden="true"></canvas></div>'; }).join('');
     var exp = EXP.map(function (e) { return '<li><span class="nm">' + e.n + '</span><span class="mono dt">' + e.d + (e.d.slice(-1) === '–' ? ' ' + L(T.ongoing) : '') + '</span>' + (e.r ? '<span class="mono rl">' + L(e.r) + '</span>' : '') + (e.x ? '<span class="ds">' + L(e.x) + '</span>' : '') + '</li>'; }).join('');
     var row = function (x) { return '<li><span class="nm">' + L(x.n) + '</span>' + (x.d ? '<span class="mono dt">' + L(x.d) + '</span>' : '') + '<span class="mono rl">' + L(x.r) + '</span></li>'; };
     var skills = ['Python', 'C', 'SQL', 'JavaScript', 'C#', 'LaTeX', 'MATLAB', 'NumPy', 'Pandas', 'scikit-learn', 'Jupyter', 'Streamlit', 'Plotly', 'Tableau', 'Flask', 'Swift', 'Electron', 'Unity', 'OpenCV', 'Gurobi', 'SQLite', 'Firestore', 'MySQL', 'MongoDB', 'Neo4j', 'SciPy', 'matplotlib', 'pytest', 'GitHub Actions', 'Qiskit', 'Monte Carlo', 'MDP', 'Gaussian Processes', 'Particle filters', 'MILP', 'Computer vision', 'QUBO'].map(function (s) { return '<span class="mono">' + s + '</span>'; }).join('');
     var how = T.how.map(function (h) { return '<div class="how"><h4 class="pl-h">' + L(h.h) + '</h4><p>' + L(h.p) + '</p></div>'; }).join('');
     return '<div class="wrap"><section class="collage"><h1 class="words">' + words + '</h1>' + tiles + '</section>' +
-      '<section class="sec bio" style="padding-top:0"><p class="big">' + L(T.bio1) + '</p><p class="big">' + L(T.bio2) + '</p><p class="big">' + L(T.bio3) + '</p></section>' +
+      '<section class="bio"><p class="bio-lead">' + L(T.bio1) + '</p>' +
+      '<div class="bio-grid"><div><span class="mono bio-k">01 — ' + L(T.bioK1) + '</span><p>' + L(T.bio2) + '</p></div><div><span class="mono bio-k">02 — ' + L(T.bioK2) + '</span><p>' + L(T.bio3) + '</p></div></div>' +
+      '<blockquote class="bio-q">' + L(T.bioQ) + '</blockquote></section>' +
       slashes() +
-      '<section class="two rev"><div><h3 class="h3" style="margin-bottom:22px">' + L(T.howH) + '</h3>' + how + '</div><div class="photo" data-photo>' + img('assets/portrait.jpg', 'Claudia Lopez') + '</div></section>' +
+      '<section class="two rev"><div><h3 class="h3" style="margin-bottom:22px">' + L(T.howH) + '</h3>' + how + '</div><div class="photo" data-photo>' + img('assets/about-studio.jpg', 'Claudia Lopez') + '</div></section>' +
       slashes() +
       '<section class="cols"><div><h3 class="h3" style="margin-bottom:26px">' + L(T.exp) + '</h3><ul class="rows">' + exp + '</ul></div>' +
       '<div><h3 class="h3" style="margin-bottom:26px">' + L(T.edu) + '</h3><ul class="rows">' + EDU.map(row).join('') + '</ul>' +
       '<h3 class="h3" style="margin:44px 0 22px">' + L(T.langs) + '</h3><ul class="rows">' + LANGS.map(row).join('') + '</ul>' +
       '<h3 class="h3" style="margin:44px 0 22px">' + L(T.skills) + '</h3><p class="tags">' + skills + '</p></div></section>' +
       slashes() +
-      '<section><h3 class="h3" style="margin-bottom:26px">' + L(T.debate) + '</h3><ul class="rows">' + DEB.map(row).join('') + '</ul></section>' +
+      '<section><h3 class="h3" style="margin-bottom:26px">' + L(T.debate) + '</h3><ul class="rows">' + DEB.map(row).join('') + '</ul>' + strip([['debate-chamber', 'Claudia Lopez speaking from the rostrum of a parliamentary chamber'], ['debate-stage', 'Claudia Lopez on stage with a microphone during a public conversation'], ['debate-prep', 'Claudia Lopez preparing a debate round with a teammate'], ['debate-podium', 'Claudia Lopez speaking at a lectern']]) + '</section>' +
       slashes() +
-      '<section class="tease"><h3 class="big">' + L(T.outside) + '</h3><div class="body"><p>' + L(T.outsideP) + '</p></div></section></div>';
+      '<section class="tease"><h3 class="big">' + L(T.outside) + '</h3><div class="body"><p>' + L(T.outsideP) + '</p></div></section>' + strip([['out-group', 'Claudia Lopez with three friends in a black-and-white studio portrait'], ['out-gallery', 'Claudia Lopez in a glass-roofed gallery'], ['out-library', 'Claudia Lopez with a cup of tea in an old library']], 's3') + '</div>';
   }
 
   function tdCell(x) { return '<td>' + L(x) + '</td>'; }
