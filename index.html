@@ -150,11 +150,17 @@ main{padding-top:calc(96px + env(safe-area-inset-top,0px))}
 /* detail */
 .detail .ph.wide{aspect-ratio:16/10; border:1px solid transparent}
 .dt-title{font:400 clamp(4rem,14vw,12rem)/.9 var(--serif); letter-spacing:-.035em; margin:clamp(28px,5vw,60px) 0 0}
+.dt-head{display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 28px}
+.dt-head .dt-title{margin-bottom:0}
+.pill-link.dt-get{display:inline-flex; margin-top:0; margin-bottom:clamp(6px,1.4vw,18px)}
+.dt-get .pill{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.dt-get .pill:hover{background:transparent; color:var(--ink)}
 .lead{font:400 clamp(.95rem,1.4vw,1.1rem)/1.6 var(--mono); max-width:64ch; margin:28px 0 0; text-transform:none; letter-spacing:0}
 .meta{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin:44px 0 0}
+.meta.m5{grid-template-columns:repeat(5,minmax(0,1fr))}
 .meta dt{color:var(--mute); margin-bottom:4px}
 .meta dd{margin:0; font:400 13px/1.5 var(--mono); text-transform:uppercase}
-@media (max-width:760px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.meta,.meta.m5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .figs{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0; margin-top:clamp(40px,6vw,80px); border-top:1px solid var(--ink)}
 .figs div{padding:22px 20px 26px 0; border-bottom:1px solid var(--line)}
 .figs b{display:block; font:400 clamp(3rem,6vw,5.4rem)/.95 var(--serif); letter-spacing:-.03em; font-weight:400}
@@ -267,8 +273,6 @@ body{transition:background-color .5s ease, color .5s ease}
 .card .ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card .ph.tilting{transition:transform .12s linear}
 
-/* magnetic buttons */
-.mag{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 
 /* page curtain */
 .curtain{position:fixed; inset:0; z-index:70; background:var(--ink); transform:translateY(100%); pointer-events:none}
@@ -514,22 +518,23 @@ var P = [
         { code: 'cd python && pip install -r requirements.txt && python main.py\ncd C && make && make run' } ] }
     ] },
 
-  { slug: 'salchi-helper', name: 'Salchi', art: 'salchi', img: 'assets/salchi.jpg', imgBg: '#FFF7EA', repo: 'salchi-helper', cat: 'software',
+  { slug: 'salchi-helper', name: 'Salchi', art: 'salchi', img: 'assets/salchi.jpg', imgBg: '#FFF7EA', repo: 'salchi-helper', get: 'https://claudialbombin.github.io/salchi-helper/#get-salchi', live: 'https://claudialbombin.github.io/salchi-helper/', cat: 'software',
     short: { en: 'A floating dachshund that keeps your to-do list in sight, on Mac, Windows and Linux.', es: 'Un salchicha flotante que mantiene tu lista de tareas a la vista, en Mac, Windows y Linux.' },
-    lead: { en: 'Checking your to-do list shouldn’t be another to-do. Salchi is a tiny dachshund that sits on top of everything on your screen, typing at its laptop. The sticker on the laptop shows how many tasks are left. Hover over it and the whole list opens.', es: 'Mirar tu lista de tareas no debería ser otra tarea. Salchi es un pequeño perro salchicha que se queda encima de todo lo que hay en tu pantalla, tecleando en su portátil. La pegatina del portátil dice cuántas tareas quedan. Pasa el ratón por encima y se abre la lista entera.' },
-    type: { en: 'Personal project · released', es: 'Proyecto personal · publicado' }, stack: 'Swift · Electron · Apps Script', methods: 'Desktop apps · Product design',
-    figs: [ { v: '3', d: { en: 'platforms: macOS, Windows and Linux', es: 'plataformas: macOS, Windows y Linux' } }, { v: '2', d: { en: 'editions: synced with Notion, or entirely local', es: 'ediciones: sincronizada con Notion o totalmente local' } }, { v: '1', d: { en: 'glance to see what is left', es: 'vistazo para saber qué queda' } } ],
+    lead: { en: 'Checking your to-do list shouldn’t be another to-do. Salchi is a tiny dachshund that sits on top of everything on your screen, typing at its laptop. The sticky note on the laptop shows how many tasks are left. Hover over it and the whole list opens.', es: 'Mirar tu lista de tareas no debería ser otra tarea. Salchi es un pequeño perro salchicha que se queda encima de todo lo que hay en tu pantalla, tecleando en su portátil. El pósit del portátil dice cuántas tareas quedan. Pasa el ratón por encima y se abre la lista entera.' },
+    type: { en: 'Personal project · released', es: 'Proyecto personal · publicado' }, stack: 'Swift · Electron · Notion API · Apps Script', methods: 'Desktop apps · Product design · Illustration',
+    figs: [ { v: '3', d: { en: 'platforms: macOS, Windows and Linux', es: 'plataformas: macOS, Windows y Linux' } }, { v: '1', d: { en: 'installer per system, Notion or local chosen on first launch', es: 'instalador por sistema; Notion o local se elige al abrirla' } }, { v: '46', d: { en: 'languages it speaks', es: 'idiomas que habla' } } ],
     secs: [
       { h: { en: 'What it does', es: 'Qué hace' }, b: [
-        { ul: [ { en: 'Floats above every app, on every desktop, even over full-screen windows.', es: 'Flota sobre todas las apps, en todos los escritorios, incluso sobre ventanas a pantalla completa.' }, { en: 'Hover to see the list; move away and it folds back. Drag it anywhere, or pin the list open.', es: 'Pasa el ratón para ver la lista; al apartarlo se recoge. Se puede arrastrar a cualquier sitio o dejar la lista fijada.' }, { en: 'Due dates with an optional time: overdue tasks turn red, today’s turn orange, and the list sorts itself.', es: 'Fechas con hora opcional: las vencidas se ponen en rojo, las de hoy en naranja y la lista se ordena sola.' }, { en: 'Dated tasks can appear in Google Calendar.', es: 'Las tareas con fecha pueden aparecer en Google Calendar.' }, { en: 'In the Notion edition, an assistant connected to your Notion can add tasks for you.', es: 'En la edición con Notion, un asistente conectado a tu Notion puede añadirte tareas.' } ] } ] },
-      { h: { en: 'Two editions', es: 'Dos ediciones' }, b: [
-        { p: { en: 'Every platform comes in two flavours that share all of their code. With Notion, a database is the back end, so the same list reaches every computer and your phone. Without it, tasks live in a small file on your computer: no accounts, no setup and nothing leaves the machine.', es: 'Cada plataforma viene en dos versiones que comparten todo el código. Con Notion, una base de datos hace de back end y la misma lista llega a todos tus ordenadores y al móvil. Sin Notion, las tareas viven en un pequeño archivo en tu ordenador: sin cuentas, sin configuración y sin que nada salga de la máquina.' } } ] },
+        { ul: [ { en: 'Floats above every app, on every desktop, even over full-screen windows.', es: 'Flota sobre todas las apps, en todos los escritorios, incluso sobre ventanas a pantalla completa.' }, { en: 'Hover to see the list; move away and it folds back. Drag it anywhere, even flush against the screen edge, or pin the list open.', es: 'Pasa el ratón para ver la lista; al apartarlo se recoge. Se puede arrastrar a cualquier sitio, incluso pegado al borde de la pantalla, o dejar la lista fijada.' }, { en: 'Due dates with an optional time: overdue tasks turn red, today’s turn orange, and the list sorts itself.', es: 'Fechas con hora opcional: las vencidas se ponen en rojo, las de hoy en naranja y la lista se ordena sola.' }, { en: 'Dated tasks reach Google Calendar: kept in sync automatically with Notion, or added in one right-click with the local list.', es: 'Las tareas con fecha llegan a Google Calendar: sincronizadas solas con Notion, o añadidas con un clic derecho en la lista local.' }, { en: 'On first launch it asks for your language (it speaks 46) and where to keep your tasks. Both can be changed later, and switching offers to copy your tasks across.', es: 'Al abrirla por primera vez pregunta tu idioma (habla 46) y dónde guardar las tareas. Las dos cosas se pueden cambiar después, y al cambiar se ofrece copiar las tareas.' }, { en: 'In the Notion edition, an assistant connected to your Notion can add tasks for you.', es: 'En la edición con Notion, un asistente conectado a tu Notion puede añadirte tareas.' } ] } ] },
+      { h: { en: 'Your list, your way', es: 'Tu lista, a tu manera' }, b: [
+        { p: { en: 'There is one installer per system, and you choose where your tasks live the first time it opens. In Notion, a database is the back end, so the same list reaches every computer and your phone; it needs a free account and about three minutes of setup. On this computer, tasks live in a small file: install and go, no accounts and nothing leaves the machine.', es: 'Hay un instalador por sistema, y eliges dónde viven tus tareas la primera vez que se abre. En Notion, una base de datos hace de back end y la misma lista llega a todos tus ordenadores y al móvil; hace falta una cuenta gratuita y unos tres minutos de configuración. En este ordenador, las tareas viven en un pequeño archivo: instalar y listo, sin cuentas y sin que nada salga de la máquina.' } },
+        { p: { en: 'Salchi now has its own site, with step-by-step install guides for Mac, Windows and Linux and for both ways of keeping tasks.', es: 'Salchi tiene ahora su propia web, con guías de instalación paso a paso para Mac, Windows y Linux y para las dos formas de guardar las tareas.' } } ] },
       { h: { en: 'How it is built', es: 'Cómo está hecho' }, b: [
         { tbl: { head: [ { en: 'Part', es: 'Parte' }, { en: 'Built with', es: 'Hecho con' }, { en: 'In short', es: 'En resumen' } ], rows: [
           [ 'Mac', 'Swift, SwiftUI, AppKit', { en: 'A borderless panel that never steals focus, plus a menu-bar counter', es: 'Un panel sin bordes que nunca roba el foco, más un contador en la barra de menús' } ],
           [ 'Windows · Linux', 'Electron', { en: 'One code base, packaged as an installer, an AppImage and a .deb', es: 'Un solo código, empaquetado como instalador, AppImage y .deb' } ],
           [ 'Calendar', 'Google Apps Script', { en: 'Mirrors dated Notion tasks into Google Calendar', es: 'Copia las tareas con fecha de Notion en Google Calendar' } ] ] } },
-        { ul: [ { en: 'The app talks to one task-store interface with two implementations; the edition is chosen at packaging time.', es: 'La app habla con una única interfaz de tareas con dos implementaciones; la edición se elige al empaquetar.' }, { en: 'Optimistic updates: the screen changes instantly, the save runs in the background and rolls back if it fails.', es: 'Actualizaciones optimistas: la pantalla cambia al instante, el guardado va en segundo plano y se revierte si falla.' }, { en: 'A hover that never gets stuck: the window resizes under the cursor, so the apps watch its position themselves.', es: 'Un hover que nunca se queda atascado: la ventana cambia de tamaño bajo el cursor, así que las apps vigilan ellas mismas su posición.' }, { en: 'End-to-end tests drive the real desktop interface against a fake Notion.', es: 'Los tests de extremo a extremo manejan la interfaz real de escritorio contra un Notion falso.' } ] } ] }
+        { ul: [ { en: 'The app talks to one task-store interface with two implementations, Notion and a local file, picked by the user at first launch and switchable later.', es: 'La app habla con una única interfaz de tareas con dos implementaciones, Notion y un archivo local, que elige la persona al abrirla y puede cambiar después.' }, { en: 'Optimistic updates: the screen changes instantly, the save runs in the background and rolls back if it fails.', es: 'Actualizaciones optimistas: la pantalla cambia al instante, el guardado va en segundo plano y se revierte si falla.' }, { en: 'A hover that never gets stuck: the window resizes under the cursor, so the apps watch its position themselves.', es: 'Un hover que nunca se queda atascado: la ventana cambia de tamaño bajo el cursor, así que las apps vigilan ellas mismas su posición.' }, { en: 'End-to-end tests drive the real desktop interface against a fake Notion.', es: 'Los tests de extremo a extremo manejan la interfaz real de escritorio contra un Notion falso.' } ] } ] }
     ] },
 
   { slug: 'settlers-of-chatan', name: 'Settlers of Chatan', art: 'hex', repo: 'settlers-of-chatan', cat: 'software',
@@ -1090,8 +1095,8 @@ var P = [
     outsideP: { en: 'I like board games and card games, and it shows: three of my projects are about them. I also care about the small design details that make software feel cared for.', es: 'Me gustan los juegos de mesa y de cartas, y se nota: tres de mis proyectos van de eso. También me importan los pequeños detalles de diseño que hacen que el software se sienta cuidado.' },
     words: ['Models', 'Code', 'Debate'], wordsEs: ['Modelos', 'Código', 'Debate'],
     next: { en: 'Next', es: 'Siguiente' },
-    type: { en: 'Type', es: 'Tipo' }, stack: { en: 'Stack', es: 'Stack' }, methods: { en: 'Methods', es: 'Métodos' }, repo: { en: 'Repo', es: 'Repo' },
-    repoBtn: { en: 'See on GitHub', es: 'Ver en GitHub' }, liveBtn: { en: 'Open the live site', es: 'Abrir la web' }, noRepo: { en: 'In progress', es: 'En curso' },
+    type: { en: 'Type', es: 'Tipo' }, stack: { en: 'Stack', es: 'Stack' }, methods: { en: 'Methods', es: 'Métodos' }, repo: { en: 'Repo', es: 'Repo' }, web: { en: 'Web', es: 'Web' },
+    repoBtn: { en: 'See on GitHub', es: 'Ver en GitHub' }, liveBtn: { en: 'Open the live site', es: 'Abrir la web' }, getBtn: { en: 'Download', es: 'Descárgalo' }, noRepo: { en: 'In progress', es: 'En curso' },
     artNote: { en: 'The cover image is generated for this site to illustrate the idea. It is not output from the project.', es: 'La imagen de portada está generada para esta web para ilustrar la idea. No es un resultado del proyecto.' },
     back: { en: 'All works', es: 'Todos los trabajos' },
     play: { en: 'Live, not a picture. Every run uses the same random numbers, so moving σ or μ shows only what the parameters change. The line through the middle is the exact mean, the dashed lines are the exact 5% and 95% quantiles, and the histogram on the right is the Monte Carlo estimate of S_T. The same idea, in miniature, as my option pricer and my Heston filter.', es: 'Simulación en vivo. Cada ejecución usa los mismos números aleatorios, así que al mover σ o μ solo cambia lo que cambian los parámetros. La línea central es la media exacta, las discontinuas son los cuantiles exactos del 5% y el 95%, y el histograma de la derecha es la estimación Monte Carlo de S_T. La misma idea, en pequeño, que mi pricer de opciones y mi filtro de Heston.' }
@@ -1200,13 +1205,13 @@ var P = [
   function detailView(slug) {
     var i = P.findIndex(function (p) { return p.slug === slug; }); if (i < 0) return worksView();
     var p = P[i], nx = P[(i + 1) % P.length];
-    var meta = '<dl class="meta"><div><dt class="mono">' + L(T.type) + '</dt><dd>' + L(p.type) + '</dd></div><div><dt class="mono">' + L(T.stack) + '</dt><dd>' + p.stack + '</dd></div><div><dt class="mono">' + L(T.methods) + '</dt><dd>' + p.methods + '</dd></div><div><dt class="mono">' + L(T.repo) + '</dt><dd>' + (p.repo ? '<a href="' + GH + p.repo + '" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">github/' + (p.repoLabel || p.repo) + '</a>' : L(T.noRepo)) + '</dd></div></dl>';
+    var meta = '<dl class="meta' + (p.live ? ' m5' : '') + '"><div><dt class="mono">' + L(T.type) + '</dt><dd>' + L(p.type) + '</dd></div><div><dt class="mono">' + L(T.stack) + '</dt><dd>' + p.stack + '</dd></div><div><dt class="mono">' + L(T.methods) + '</dt><dd>' + p.methods + '</dd></div><div><dt class="mono">' + L(T.repo) + '</dt><dd>' + (p.repo ? '<a href="' + GH + p.repo + '" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">github/' + (p.repoLabel || p.repo) + '</a>' : L(T.noRepo)) + '</dd></div>' + (p.live ? '<div><dt class="mono">' + L(T.web) + '</dt><dd><a href="' + p.live + '" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">' + p.live.replace(/\/$/, '').split('/').pop() + ' ↗</a></dd></div>' : '') + '</dl>';
     var figs = p.figs.length ? '<div class="figs">' + p.figs.map(function (f) { return '<div><b>' + f.v + '</b><span>' + L(f.d) + '</span></div>'; }).join('') + '</div>' : '';
+    var links = (p.repo ? '<a class="pill-link" href="' + GH + p.repo + '" target="_blank" rel="noopener"><span class="pill">' + L(T.repoBtn) + ' ↗</span></a>' : '') + (p.live ? ' <a class="pill-link" href="' + p.live + '" target="_blank" rel="noopener"><span class="pill">' + L(T.liveBtn) + ' ↗</span></a>' : '');
     var secs = p.secs.map(function (s) { return '<section class="cs"><h2 class="cs-l">' + L(s.h) + '</h2><div class="cs-r">' + s.b.map(blk).join('') + '</div></section>'; }).join('');
     return '<div class="wrap detail"><div class="ph wide' + '"' + coverStyle(p) + '>' + cover(p) + '</div>' + (p.img ? '' : '<p class="mono cap-note">' + L(T.artNote) + '</p>') +
-      '<h1 class="dt-title">' + p.name + '</h1><p class="lead">' + L(p.lead) + '</p>' + meta + figs +
-      '<div class="cs-wrap">' + secs + '</div>' +
-      (p.repo ? '<a class="pill-link" href="' + GH + p.repo + '" target="_blank" rel="noopener"><span class="pill">' + L(T.repoBtn) + ' ↗</span></a>' : '') + (p.live ? ' <a class="pill-link" href="' + p.live + '" target="_blank" rel="noopener"><span class="pill">' + L(T.liveBtn) + ' ↗</span></a>' : '') +
+      (p.get ? '<div class="dt-head"><h1 class="dt-title">' + p.name + '</h1><a class="pill-link dt-get" href="' + p.get + '" target="_blank" rel="noopener"><span class="pill">' + L(T.getBtn) + ' ↓</span></a></div>' : '<h1 class="dt-title">' + p.name + '</h1>') + '<p class="lead">' + L(p.lead) + '</p>' + meta + figs +
+      '<div class="cs-wrap">' + secs + '</div>' + links +
       '<a class="next" href="#/works/' + nx.slug + '"><div class="pill-title">' + L(T.next) + '</div><span class="mono">' + idx((i + 1) % P.length) + ' ' + nx.name + '</span></a></div>';
   }
 
@@ -1306,7 +1311,7 @@ var P = [
   }
   function motion(animate) {
     if (io) io.disconnect();
-    initParallax(); initMarquee(); letterize(); initMagnets();
+    initParallax(); initMarquee(); letterize();
     if (!MO || !animate) return;
     io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); var b = e.target.querySelector && e.target.parentNode && e.target.parentNode.classList.contains('figs') ? e.target.querySelector('b[data-v]') : null; if (b) countUp(b); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     var q = function (sel) { return Array.prototype.slice.call(app.querySelectorAll(sel)); };
@@ -1348,15 +1353,6 @@ var P = [
     mq.list.forEach(function (o) { if (!o.el.isConnected) return; o.v += (o.target - o.v) * .06; var half = o.t.scrollWidth / 2; o.x -= o.v * dt; if (half && -o.x >= half) o.x += half; o.t.style.transform = 'translate3d(' + o.x.toFixed(2) + 'px,0,0)'; });
     if (mq.list.some(function (o) { return o.el.isConnected; })) mq.raf = requestAnimationFrame(mqStep);
   }
-  /* magnetic pills */
-  var mags = [];
-  function initMagnets() { mags = (reduce || !FINE) ? [] : Array.prototype.slice.call(document.querySelectorAll('.pill-link .pill, .btn')); mags.forEach(function (m) { m.classList.add('mag'); }); }
-  function magMove(x, y) {
-    mags.forEach(function (m) {
-      if (!m.isConnected) return; var r = m.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = x - cx, dy = y - cy, reach = Math.max(r.width, r.height) * .5 + 50;
-      m.style.transform = Math.abs(dx) < reach && Math.abs(dy) < reach ? 'translate(' + (dx * .3).toFixed(1) + 'px,' + (dy * .38).toFixed(1) + 'px)' : '';
-    });
-  }
   /* row previews, card tilt */
   var pv = document.querySelector('.pv'), pvImg = pv.querySelector('img');
   var ms = { x: -100, y: -100, cx: -100, cy: -100, px: -100, py: -100, raf: 0, pvOn: false, tilt: null };
@@ -1370,7 +1366,6 @@ var P = [
     document.addEventListener('mousemove', function (e) {
       if (ms.x < -50) { ms.px = e.clientX; ms.py = e.clientY; }
       ms.x = e.clientX; ms.y = e.clientY; if (ms.pvOn && !ms.raf) ms.raf = requestAnimationFrame(msStep);
-      magMove(e.clientX, e.clientY);
       var ph = e.target.closest && e.target.closest('.card .ph');
       if (ms.tilt && ms.tilt !== ph) { ms.tilt.style.transform = ''; ms.tilt.classList.remove('tilting'); ms.tilt = null; }
       if (ph) { var r = ph.getBoundingClientRect(), u = (e.clientX - r.left) / r.width - .5, v = (e.clientY - r.top) / r.height - .5; ph.classList.add('tilting'); ph.style.transform = 'perspective(900px) rotateX(' + (-v * 7).toFixed(2) + 'deg) rotateY(' + (u * 9).toFixed(2) + 'deg)'; ms.tilt = ph; }
