@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page not found · Claudia Lopez</title>
+<meta name="description" content="This page does not exist. Go back to Claudia Lopez's portfolio.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-latin.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-italic-latin.woff2) format('woff2')}
+@font-face{font-family:'Roboto Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/roboto-mono-latin.woff2) format('woff2')}
+:root{--bg:#F7F2ED;--ink:#101010;--mute:#67615B;--accent:#E2593A;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141211;--ink:#F1EBE3;--mute:#A79F96;--accent:#F0704E;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--ink);font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3.2vw,44px)}
+.mono{font:400 12px/1.5 "Roboto Mono",ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.02em}
+header{display:flex;justify-content:space-between;gap:12px}
+a{color:inherit}
+h1{font:400 clamp(6rem,30vw,22rem)/.84 "Instrument Serif","Times New Roman",Georgia,serif;letter-spacing:-.04em;margin:0}
+h1 em{color:var(--accent)}
+p.big{font:400 clamp(1.8rem,5vw,3.6rem)/1.05 "Instrument Serif","Times New Roman",Georgia,serif;letter-spacing:-.02em;margin:18px 0 0;max-width:18em}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--ink);border-radius:999px;padding:14px 24px;margin-top:36px;background:var(--ink);color:var(--bg);text-decoration:none}
+.pill:hover{background:transparent;color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.es{display:none} html[lang=es] .es{display:revert} html[lang=es] .en{display:none}
+</style>
+<script>if((navigator.language||'').toLowerCase().indexOf('es')===0){document.documentElement.lang='es';document.title='Página no encontrada · Claudia Lopez'}</script>
+</head>
+<body>
+<header class="mono"><a href="/" style="text-decoration:none">Claudia Lopez</a><span>Error 404</span></header>
+<main>
+  <h1>4<em>0</em>4</h1>
+  <p class="big"><span class="en">This page does not exist, or it moved.</span><span class="es">Esta página no existe o se ha movido.</span></p>
+  <a class="pill mono" href="/"><span class="en">Back to the home page →</span><span class="es">Volver al inicio →</span></a>
+</main>
+<footer class="mono" style="color:var(--mute)">®2026</footer>
+</body>
+</html>

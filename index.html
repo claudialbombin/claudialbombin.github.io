@@ -341,6 +341,10 @@ body{transition:background-color .5s ease, color .5s ease}
 @keyframes wag{from{transform:rotate(-14deg)} to{transform:rotate(16deg)}}
 @keyframes bob{to{transform:translateY(-2px)}}
 
+.nf{min-height:60vh; padding-top:clamp(20px,4vw,60px)}
+.nf em{color:var(--accent)}
+.pill-main{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+.pill-link .pill-main:hover,.pill-main:hover{background:transparent; color:var(--ink)}
 /* hero name: letters go italic under the cursor */
 .h-name .ch{display:inline-block; transition:color 1.4s ease}
 .h-name .ch.it{font-style:italic; color:var(--accent); transition:color .12s}
@@ -1302,7 +1306,7 @@ var P = [
     return '';
   }
   function detailView(slug) {
-    var i = P.findIndex(function (p) { return p.slug === slug; }); if (i < 0) return worksView();
+    var i = P.findIndex(function (p) { return p.slug === slug; }); if (i < 0) return notFoundView();
     var p = P[i], nx = P[(i + 1) % P.length];
     var meta = '<dl class="meta' + (p.live ? ' m5' : '') + '"><div><dt class="mono">' + L(T.type) + '</dt><dd>' + L(p.type) + '</dd></div><div><dt class="mono">' + L(T.stack) + '</dt><dd>' + p.stack + '</dd></div><div><dt class="mono">' + L(T.methods) + '</dt><dd>' + p.methods + '</dd></div><div><dt class="mono">' + L(T.repo) + '</dt><dd>' + (p.repo ? '<a href="' + GH + p.repo + '" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">github/' + (p.repoLabel || p.repo) + '</a>' : L(T.noRepo)) + '</dd></div>' + (p.live ? '<div><dt class="mono">' + L(T.web) + '</dt><dd><a href="' + p.live + '" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">' + p.live.replace(/\/$/, '').split('/').pop() + ' ↗</a></dd></div>' : '') + '</dl>';
     var figs = p.figs.length ? '<div class="figs">' + p.figs.map(function (f) { return '<div><b>' + f.v + '</b><span>' + L(f.d) + '</span></div>'; }).join('') + '</div>' : '';
@@ -1312,6 +1316,11 @@ var P = [
       (p.get ? '<div class="dt-head"><h1 class="dt-title">' + p.name + '</h1><a class="pill-link dt-get" href="' + p.get + '" target="_blank" rel="noopener"><span class="pill">' + L(T.getBtn) + ' ↓</span></a></div>' : '<h1 class="dt-title">' + p.name + '</h1>') + '<p class="lead">' + L(p.lead) + '</p>' + meta + figs +
       '<div class="cs-wrap">' + secs + '</div>' + links +
       '<a class="next" href="#/works/' + nx.slug + '"><div class="pill-title">' + L(T.next) + '</div><span class="mono">' + idx((i + 1) % P.length) + ' ' + nx.name + '</span></a></div>';
+  }
+
+  function notFoundView() {
+    return '<div class="wrap nf"><h1 class="h-name">4<em>0</em>4</h1><p class="big" style="margin-top:22px;max-width:18em">' + (lang === 'es' ? 'Esta página no existe o se ha movido.' : 'This page does not exist, or it moved.') + '</p>' +
+      '<a class="pill-link" href="#/"><span class="pill pill-main">' + (lang === 'es' ? 'Volver al inicio' : 'Back to the home page') + ' →</span></a></div>';
   }
 
   /* ---------------- simulator ---------------- */
@@ -1549,8 +1558,9 @@ var P = [
   }
   function route(animate) {
     var h = location.hash.replace(/^#\/?/, '').split('/'), html;
-    if (h[0] === 'works' && h[1]) html = detailView(h[1]); else if (h[0] === 'works') html = worksView(); else if (h[0] === 'about') html = aboutView(); else html = homeView();
-    app.innerHTML = html; viewMeta(h); applyUI(); progStep(); if (typeof syncTheme === 'function') syncTheme(); drawAll(); initSim(); tick(); if (document.getElementById('recent')) loadRecent(); motion(animate);
+    var known = h[0] === '' || h[0] === 'contact' || h[0] === 'works' || h[0] === 'about';
+    if (h[0] === 'works' && h[1]) html = detailView(h[1]); else if (h[0] === 'works') html = worksView(); else if (h[0] === 'about') html = aboutView(); else if (known) html = homeView(); else html = notFoundView();
+    app.innerHTML = html; if (app.querySelector('.nf')) setMeta(lang === 'es' ? 'Página no encontrada' : 'Page not found', ''); else viewMeta(h); applyUI(); progStep(); if (typeof syncTheme === 'function') syncTheme(); drawAll(); initSim(); tick(); if (document.getElementById('recent')) loadRecent(); motion(animate);
     document.querySelectorAll('.chip').forEach(function (b) { b.addEventListener('click', function () { filter = b.getAttribute('data-f'); var y = window.scrollY; route(); window.scrollTo(0, y); }); });
   }
   var lastHash = null;
