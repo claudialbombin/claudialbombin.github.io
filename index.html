@@ -1685,7 +1685,7 @@ var P = [
      lets people send messages to my inbox. The honeypot "botcheck" and the
      required fields are checked again on Web3Forms' server. Without a key the
      form falls back to opening the visitor's email app. */
-  var WEB3FORMS_KEY = ''; // [RELLENAR: access key de Web3Forms]
+  var WEB3FORMS_KEY = '79c59481-60fd-41c1-90d3-67c8d984968a'; // public by design: it only lets people send messages to my inbox
   var cform = document.getElementById('cform'), cfStatus = document.getElementById('cf-status');
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function cfErr(el, msg) { var e = document.getElementById(el.id + '-e'); e.textContent = msg || ''; if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); return !msg; }
@@ -1725,7 +1725,7 @@ var P = [
   /* ---------------- consent-gated visit counter ----------------
      GoatCounter (free, no cookies). Nothing is requested from it until the
      visitor presses Accept. Set GOATCOUNTER to your site code to turn it on. */
-  var GOATCOUNTER = ''; // [RELLENAR: código de GoatCounter, p. ej. 'claudialbombin' para https://claudialbombin.goatcounter.com]
+  var GOATCOUNTER = 'claudialbombin'; // https://claudialbombin.goatcounter.com
   var ck = document.getElementById('consent'), ckOpen = document.getElementById('ckOpen'), gc = { loaded: false, on: false };
   var CONSENT_DAYS = 365; // the answer is remembered for 12 months, then asked again
   function getConsent() { try { var c = JSON.parse(localStorage.getItem('cl-consent') || 'null'); return c && (Date.now() - c.t) < CONSENT_DAYS * 864e5 ? c.v : null; } catch (e) { return null; } }
