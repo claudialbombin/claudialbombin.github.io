@@ -12,8 +12,8 @@ The projects themselves live in their own repositories. This repo is only the si
 
 ## What is worth looking at
 
-- **One file, no build.** All of the content, styles and scripts live in `index.html`: plain JavaScript, no framework, no bundler and no dependencies beyond three Google Fonts. Pages serve it as it is.
-- **A hash router.** Every view has a URL (`#/works/pitwall`, `#/about`), so deep links and the back button work on GitHub Pages without any 404 fallback.
+- **One file, no build.** All of the content, styles and scripts live in `index.html`: plain JavaScript, no framework, no bundler and no dependencies. The three fonts are self-hosted in `assets/fonts/`, so no request goes to a third party on load. Pages serve it as it is.
+- **A hash router.** Every view has a URL (`#/works/pitwall`, `#/about`), so deep links and the back button work on GitHub Pages. Unknown routes show an in-app 404, and `404.html` catches unknown paths.
 - **Bilingual by construction.** Every string is an `{ en, es }` pair, so a missing translation shows up as a gap in the data rather than a stray English sentence. The language choice is remembered in `localStorage`.
 - **A live Monte Carlo lab.** "Play with the numbers" simulates geometric Brownian motion on a canvas. It reuses the same random draws on every run (common random numbers), so moving the drift or volatility sliders only changes what the parameters change. The exact mean and quantiles are drawn alongside the estimates, so you can watch the simulation agree with the closed form.
 - **Generated cover art.** Project covers are drawn on canvas from a seeded generator (an FNV-1a hash feeding a mulberry32 PRNG). Each cover is deterministic per project, costs no image bytes and is labelled on the page as an illustration, not project output.
@@ -36,8 +36,13 @@ Opening `index.html` directly also works; the local server only matters for the 
 
 ```
 index.html        the whole site: content, styles and scripts
-assets/           photos used by the site
+assets/           photos (WebP), og-image.jpg for link previews
+assets/fonts/     self-hosted fonts and their licences
+assets/icons/     favicon and app icons
 assets/readme/    screenshots used only by these READMEs
+404.html          page for unknown paths
+robots.txt, sitemap.xml, site.webmanifest, favicon.ico
+CREDITS.md        origin and licence of every image and font
 .nojekyll         tells GitHub Pages to serve the files as they are
 README.md         this file (README.es.md is the Spanish version)
 ```
@@ -52,6 +57,9 @@ Everything the site says lives in data near the top of the script inside `index.
 | Interface text | the `T` object (every key holds `{ en, es }`) |
 | "Right now" | `T.now` |
 | The fallback for "Recently on GitHub" | `RECENT` (its blurbs also replace repo descriptions in the live list) |
+| Privacy policy and legal notice | `LEGAL` (routes `#/privacy` and `#/legal`) |
+| Contact form | set `WEB3FORMS_KEY` (free key from web3forms.com); without it the form opens the visitor's email app |
+| Visit counter | set `GOATCOUNTER` to your GoatCounter code; it only loads after the visitor accepts |
 
 ## Deployment
 

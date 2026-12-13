@@ -12,8 +12,8 @@ Los proyectos viven en sus propios repositorios; este repo es solo la web. La li
 
 ## Lo que merece la pena mirar
 
-- **Un archivo, sin build.** Contenido, estilos y scripts están en `index.html`: JavaScript plano, sin framework, sin bundler y sin más dependencias que tres Google Fonts. Pages lo sirve tal cual.
-- **Router por hash.** Cada vista tiene su URL (`#/works/pitwall`, `#/about`), así que los enlaces directos y el botón de atrás funcionan en GitHub Pages sin ninguna página 404 de rescate.
+- **Un archivo, sin build.** Contenido, estilos y scripts están en `index.html`: JavaScript plano, sin framework, sin bundler y sin dependencias. Las tres fuentes están alojadas en `assets/fonts/`, así que al cargar no sale ninguna petición a terceros. Pages lo sirve tal cual.
+- **Router por hash.** Cada vista tiene su URL (`#/works/pitwall`, `#/about`), así que los enlaces directos y el botón de atrás funcionan en GitHub Pages. Las rutas que no existen muestran un 404 dentro de la web, y `404.html` recoge las direcciones desconocidas.
 - **Bilingüe por construcción.** Cada texto es un par `{ en, es }`, así que una traducción que falta aparece como un hueco en los datos y no como una frase suelta en inglés. El idioma elegido se recuerda en `localStorage`.
 - **Un laboratorio de Monte Carlo en vivo.** "Juega con los números" simula un movimiento browniano geométrico en un canvas. Reutiliza los mismos números aleatorios en cada ejecución (números aleatorios comunes), así que mover la deriva o la volatilidad solo cambia lo que cambian los parámetros. La media y los cuantiles exactos se dibujan junto a las estimaciones para ver cómo la simulación coincide con la fórmula cerrada.
 - **Portadas generadas.** Las portadas se dibujan en canvas a partir de un generador con semilla (un hash FNV-1a que alimenta un PRNG mulberry32). Son deterministas por proyecto, no pesan nada y la página las identifica como ilustración, no como resultado del proyecto.
@@ -36,8 +36,13 @@ También funciona abriendo `index.html` directamente; el servidor local solo imp
 
 ```
 index.html        toda la web: contenido, estilos y scripts
-assets/           fotos que usa la web
+assets/           fotos (WebP) y og-image.jpg para la vista previa de enlaces
+assets/fonts/     fuentes alojadas aquí y sus licencias
+assets/icons/     favicon e iconos de app
 assets/readme/    capturas que solo usan estos README
+404.html          página para direcciones que no existen
+robots.txt, sitemap.xml, site.webmanifest, favicon.ico
+CREDITS.md        origen y licencia de cada imagen y fuente
 .nojekyll         indica a GitHub Pages que sirva los archivos tal cual
 README.es.md      este archivo (README.md es la versión en inglés)
 ```
@@ -52,6 +57,9 @@ Todo lo que dice la web está en datos al principio del script de `index.html`:
 | Textos de la interfaz | el objeto `T` (cada clave es `{ en, es }`) |
 | "Ahora mismo" | `T.now` |
 | La lista de respaldo de GitHub | `RECENT` (sus frases sustituyen también a las descripciones de los repos en la lista en directo) |
+| Política de privacidad y aviso legal | `LEGAL` (rutas `#/privacy` y `#/legal`) |
+| Formulario de contacto | pon en `WEB3FORMS_KEY` la clave gratuita de web3forms.com; sin ella el formulario abre la app de correo del visitante |
+| Contador de visitas | pon en `GOATCOUNTER` tu código de GoatCounter; solo se carga si el visitante acepta |
 
 ## Despliegue
 
