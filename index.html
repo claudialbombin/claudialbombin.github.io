@@ -79,9 +79,11 @@ button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor
 .hd .role{text-align:left}
 .hd-r{display:flex; align-items:center; gap:14px; justify-self:end}
 .lang{display:flex; gap:6px}
-.lang button{opacity:.55} .lang button[aria-pressed="true"]{opacity:1; text-decoration:underline; text-underline-offset:3px}
+.lang button{opacity:.55; padding:6px 5px} .lang button[aria-pressed="true"]{opacity:1; text-decoration:underline; text-underline-offset:3px}
 .pill{display:inline-flex; align-items:center; justify-content:center; border:1px solid currentColor; border-radius:999px; padding:12px 22px; font:400 12px/1 var(--mono); text-transform:uppercase; letter-spacing:.03em}
 @media (max-width:640px){.hd-in{grid-template-columns:auto 1fr auto} .hd .role{display:none} .hd .brand{justify-self:start}}
+.hd .brand{white-space:nowrap}
+@media (max-width:400px){.hd-in>span:first-child{display:none} .hd-in{grid-template-columns:1fr auto}}
 
 /* menu */
 .menu{position:fixed; inset:0; z-index:55; background:var(--bg); padding:calc(110px + env(safe-area-inset-top,0px)) var(--gut) calc(32px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; justify-content:space-between}
@@ -145,7 +147,7 @@ main{padding-top:calc(96px + env(safe-area-inset-top,0px))}
 .sim canvas{display:block; width:100%; aspect-ratio:16/7; min-height:280px}
 .ctl-row{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) auto; gap:16px 32px; align-items:end; padding:18px; border-top:1px solid var(--line)}
 .ctl label{display:flex; justify-content:space-between; margin-bottom:10px}
-.ctl input[type=range]{width:100%; margin:0; accent-color:var(--ink)}
+.ctl input[type=range]{width:100%; min-height:24px; margin:0; accent-color:var(--ink)}
 .btn{border:1px solid var(--ink); border-radius:999px; padding:12px 20px; font:400 12px/1 var(--mono); text-transform:uppercase; letter-spacing:.03em}
 .btn:hover{background:var(--ink); color:var(--bg)}
 .readout{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; border-top:1px solid var(--line)}
@@ -291,7 +293,7 @@ pre.code{background:var(--dark); color:#F7F2ED; border-radius:12px; padding:16px
 body{transition:background-color .5s ease, color .5s ease}
 [data-theme="dark"] .sim,[data-theme="dark"] .chart{--bg:#F7F2ED; --ink:#101010; --mute:#67615B; --line:rgba(16,16,16,.14); --paper:#EFE8DF; color:var(--ink)}
 [data-theme="dark"] .foot-card{border:1px solid var(--line)}
-.theme-btn{font-size:17px; line-height:1; width:22px; height:22px; display:grid; place-items:center}
+.theme-btn{font-size:17px; line-height:1; width:28px; height:28px; display:grid; place-items:center}
 .theme-btn svg{width:16px; height:16px; transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 [data-theme="dark"] .theme-btn svg{transform:rotate(180deg)}
 
@@ -1328,7 +1330,7 @@ var P = [
   function worksView() {
     var chips = ['all', 'quant', 'software', 'study'].map(function (k) { return '<button type="button" class="chip mono" data-f="' + k + '" aria-pressed="' + (filter === k) + '">' + L(T['f_' + k]) + '</button>'; }).join('');
     var list = P.filter(function (p) { return filter === 'all' || p.cat === filter; });
-    return '<div class="wrap"><div class="pill-title">' + L(T.portfolio) + '</div>' + slashes(L(T.selected)) +
+    return '<div class="wrap"><h1 class="pill-title" style="margin:0">' + L(T.portfolio) + '</h1>' + slashes(L(T.selected)) +
       '<p class="big works-intro">' + L(T.worksIntro) + '</p><div class="chips" role="group" aria-label="Filter">' + chips + '</div>' +
       '<div class="grid">' + list.map(cardHTML).join('') + '</div>' +
       '<div class="more"><div class="mono muted" style="margin-bottom:14px">' + L(T.also) + '</div>' +
