@@ -365,6 +365,11 @@ body{transition:background-color .5s ease, color .5s ease}
 .cform .send[disabled]{opacity:.6; cursor:progress}
 .cf-status{margin:0; min-height:1.5em}
 .cf-status.ok{color:#9FE0B4} .cf-status.bad{color:#FF8A6B}
+.chk{display:grid; grid-template-columns:24px minmax(0,1fr); gap:4px 12px; align-items:start}
+.chk input{width:22px; height:22px; min-height:0; margin:1px 0 0; accent-color:#F7F2ED}
+.chk label{color:#F7F2ED; font-size:.95rem; line-height:1.4; margin:0; text-transform:none; letter-spacing:0}
+.chk .err{grid-column:2}
+.chk input[aria-invalid="true"]{outline:2px solid #FF8A6B; outline-offset:2px}
 .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
 /* legal links + consent */
 .legal-page .dt-title{font-size:clamp(3.4rem,10vw,8rem)}
@@ -425,7 +430,8 @@ body{transition:background-color .5s ease, color .5s ease}
     <div class="fld"><label for="cf-email" class="mono" data-i18n="f_email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="cf-email-e"><p class="err mono" id="cf-email-e" aria-live="polite"></p></div>
     <div class="fld"><label for="cf-msg" class="mono" data-i18n="f_msg">Message</label><textarea id="cf-msg" name="message" rows="4" required minlength="10" maxlength="5000" aria-describedby="cf-msg-e"></textarea><p class="err mono" id="cf-msg-e" aria-live="polite"></p></div>
     <div class="hp" aria-hidden="true"><label for="cf-bot">Leave this empty</label><input id="cf-bot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>
-    <p class="cf-note"><span data-i18n="f_note">I will only use your details to reply to you.</span> <a href="#/privacy" data-i18n="ck_more">Privacy policy</a></p>
+    <p class="cf-note"><span data-i18n="f_note">Claudia María López Bombín will use your name, email and message only to reply to you, based on your consent. They are not shared with anyone; you can ask to see or delete them at any time.</span> <a href="#/privacy" data-i18n="ck_more">Privacy policy</a></p>
+    <div class="fld chk"><input id="cf-ok" name="consent" type="checkbox" value="yes" required aria-describedby="cf-ok-e"><label for="cf-ok" data-i18n="f_ok">I have read the privacy policy and agree to my details being used to reply to me.</label><p class="err mono" id="cf-ok-e" aria-live="polite"></p></div>
     <button type="submit" class="pill send" data-i18n="f_send">Send message</button>
     <p class="cf-status mono" id="cf-status" role="status"></p>
   </form>
@@ -435,7 +441,7 @@ body{transition:background-color .5s ease, color .5s ease}
     <a href="https://www.linkedin.com/in/claudia-lopez-bombin" target="_blank" rel="noopener"><span class="mono lb" data-i18n="link">Link</span><span class="v">LinkedIn</span></a>
   </div>
   </div>
-  <div class="foot-b mono"><span data-i18n="open">Open to summer 2027 internships</span><nav class="legal" aria-label="Legal"><a href="#/privacy" data-i18n="privacy">Privacy</a><a href="#/terms" data-i18n="terms">Terms</a><button type="button" id="ckOpen" data-i18n="ck_set" hidden>Cookie settings</button></nav><span>®2026</span></div>
+  <div class="foot-b mono"><span data-i18n="open">Open to summer 2027 internships</span><nav class="legal" aria-label="Legal"><a href="#/privacy" data-i18n="privacy">Privacy</a><a href="#/legal" data-i18n="terms">Legal notice</a><button type="button" id="ckOpen" data-i18n="ck_set" hidden>Cookie settings</button></nav><span>®2026</span></div>
   <div class="salchi-walk" aria-hidden="true"><svg viewBox="0 0 126 52"><path class="tl" d="M17 24 Q8 20 4 9" stroke="#8A4B24" stroke-width="4.5" fill="none" stroke-linecap="round"/><rect class="lg b" x="22" y="30" width="6" height="18" rx="3" fill="#6E3517"/><rect class="lg" x="80" y="30" width="6" height="18" rx="3" fill="#6E3517"/><rect x="14" y="16" width="82" height="21" rx="10.5" fill="#A0582B"/><rect class="lg" x="30" y="31" width="6" height="18" rx="3" fill="#A0582B"/><rect class="lg b" x="88" y="31" width="6" height="18" rx="3" fill="#A0582B"/><ellipse cx="100" cy="16" rx="13" ry="10.5" fill="#A0582B"/><ellipse cx="113" cy="20" rx="10" ry="6.5" fill="#A0582B"/><circle cx="122" cy="18.5" r="2.4" fill="#1a1a1a"/><circle cx="105" cy="12.5" r="1.7" fill="#1a1a1a"/><path d="M94 8 Q86 21 93 29 Q100 21 98 8Z" fill="#6E3517"/></svg></div>
 </footer>
 
@@ -858,8 +864,9 @@ var P = [
     cta_title: { en: "Can't wait to work together", es: 'Con ganas de trabajar juntos' },
     mail: { en: 'Mail', es: 'Correo' }, peek: { en: 'Peek', es: 'Mira' }, link: { en: 'Link', es: 'Enlace' },
     f_name: { en: 'Name', es: 'Nombre' }, f_email: { en: 'Email', es: 'Correo' }, f_msg: { en: 'Message', es: 'Mensaje' }, f_send: { en: 'Send message', es: 'Enviar mensaje' },
-    f_note: { en: 'I will only use your details to reply to you.', es: 'Solo usaré tus datos para contestarte.' },
-    privacy: { en: 'Privacy', es: 'Privacidad' }, terms: { en: 'Terms', es: 'Condiciones' }, ck_set: { en: 'Cookie settings', es: 'Ajustes de cookies' },
+    f_note: { en: 'Claudia María López Bombín will use your name, email and message only to reply to you, based on your consent. They are not shared with anyone; you can ask to see or delete them at any time.', es: 'Claudia María López Bombín usará tu nombre, tu correo y tu mensaje solo para contestarte, con base en tu consentimiento. No se ceden a nadie y puedes pedir verlos o borrarlos cuando quieras.' },
+    f_ok: { en: 'I have read the privacy policy and agree to my details being used to reply to me.', es: 'He leído la política de privacidad y acepto que se usen mis datos para contestarme.' },
+    privacy: { en: 'Privacy', es: 'Privacidad' }, terms: { en: 'Legal notice', es: 'Aviso legal' }, ck_set: { en: 'Cookie settings', es: 'Ajustes de cookies' },
     ck_h: { en: 'Visit counter', es: 'Contador de visitas' },
     ck_text: { en: 'With your permission, I count visits with GoatCounter: no cookies, no ads, no profile of you. Nothing loads until you accept.', es: 'Con tu permiso, cuento las visitas con GoatCounter: sin cookies, sin publicidad y sin perfilarte. No se carga nada hasta que aceptes.' },
     ck_more: { en: 'Privacy policy', es: 'Política de privacidad' }, ck_yes: { en: 'Accept', es: 'Aceptar' }, ck_no: { en: 'Reject', es: 'Rechazar' }
@@ -1410,10 +1417,13 @@ var P = [
         ] }
       ]
     },
-    terms: {
-      t: { en: 'Terms', es: 'Condiciones' },
-      lead: { en: 'What this site offers and on what terms you can use it.', es: 'Qué ofrece esta web y en qué condiciones puedes usarla.' },
+    legal: {
+      t: { en: 'Legal notice', es: 'Aviso legal' },
+      lead: { en: 'Who runs this site, what it offers and on what terms you can use it.', es: 'Quién está detrás de esta web, qué ofrece y en qué condiciones puedes usarla.' },
       s: [
+        { h: { en: 'Owner', es: 'Titular' }, b: [
+          { en: 'Name: Claudia María López Bombín.<br>Address: Madrid (Spain).<br>Email: ' + MAILTO + '.<br>Activity: personal, non-commercial portfolio. It offers no paid services, so it has no tax ID or business registration to show.', es: 'Nombre: Claudia María López Bombín.<br>Domicilio: Madrid (España).<br>Correo electrónico: ' + MAILTO + '.<br>Actividad: portfolio personal sin actividad comercial. No ofrece servicios de pago, por lo que no tiene NIF de actividad ni inscripción registral que mostrar.' }
+        ] },
         { h: { en: 'What this site is', es: 'Qué es esta web' }, b: [
           { en: 'The personal portfolio of Claudia María López Bombín, Madrid (Spain), contact ' + MAILTO + '. It shows my projects, studies and experience and lets you get in touch. It sells nothing, has no user accounts and carries no advertising.', es: 'El portfolio personal de Claudia María López Bombín, Madrid (España), contacto ' + MAILTO + '. Muestra mis proyectos, estudios y experiencia y permite ponerse en contacto conmigo. No vende nada, no tiene cuentas de usuario ni publicidad.' }
         ] },
@@ -1432,9 +1442,10 @@ var P = [
       ]
     }
   };
-  function isLegal(k) { return Object.prototype.hasOwnProperty.call(LEGAL, k); }
+  var LEGAL_ALIAS = { privacy: 'privacy', privacidad: 'privacy', legal: 'legal', 'aviso-legal': 'legal', 'legal-notice': 'legal', terms: 'legal', condiciones: 'legal' };
+  function isLegal(k) { return Object.prototype.hasOwnProperty.call(LEGAL_ALIAS, k); }
   function legalView(k) {
-    var d = LEGAL[k];
+    var d = LEGAL[LEGAL_ALIAS[k]];
     return '<div class="wrap detail legal-page"><h1 class="dt-title">' + L(d.t) + '</h1><p class="lead">' + L(d.lead) + '</p><p class="mono muted" style="margin:18px 0 0">' + (lang === 'es' ? 'Última actualización: ' : 'Last updated: ') + L(LEGAL_DATE) + '</p>' +
       '<div class="cs-wrap">' + d.s.map(function (x) { return '<section class="cs"><h2 class="cs-l">' + L(x.h) + '</h2><div class="cs-r">' + x.b.map(function (t) { return '<p>' + L(t) + '</p>'; }).join('') + '</div></section>'; }).join('') + '</div></div>';
   }
@@ -1678,19 +1689,21 @@ var P = [
   function cfErr(el, msg) { var e = document.getElementById(el.id + '-e'); e.textContent = msg || ''; if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); return !msg; }
   function cfCheck(el) {
     var v = el.value.trim(), es = lang === 'es';
+    if (el.type === 'checkbox') return cfErr(el, el.checked ? '' : (es ? 'Marca la casilla para poder enviar el mensaje.' : 'Please tick the box so the message can be sent.'));
     if (!v) return cfErr(el, el.name === 'name' ? (es ? 'Escribe tu nombre.' : 'Please write your name.') : el.name === 'email' ? (es ? 'Escribe tu correo para que pueda contestarte.' : 'Please write your email so I can reply.') : (es ? 'Escribe tu mensaje.' : 'Please write your message.'));
     if (el.name === 'email' && !EMAIL_RE.test(v)) return cfErr(el, es ? 'Este correo no parece válido. Revisa que tenga @ y dominio, p. ej. nombre@correo.com.' : 'This email does not look valid. Check it has an @ and a domain, e.g. name@mail.com.');
     if (el.name === 'message' && v.length < 10) return cfErr(el, es ? 'El mensaje es muy corto: escribe al menos 10 caracteres.' : 'The message is too short: write at least 10 characters.');
     return cfErr(el, '');
   }
   function cfSay(msg, cls) { cfStatus.textContent = msg; cfStatus.className = 'cf-status mono' + (cls ? ' ' + cls : ''); }
+  document.getElementById('cf-ok').addEventListener('change', function () { cfCheck(this); });
   cform.querySelectorAll('input:not([type=checkbox]),textarea').forEach(function (el) {
     el.addEventListener('blur', function () { if (el.value) cfCheck(el); });
     el.addEventListener('input', function () { if (el.getAttribute('aria-invalid')) cfCheck(el); });
   });
   cform.addEventListener('submit', function (e) {
     e.preventDefault(); var es = lang === 'es', bad = null;
-    cform.querySelectorAll('input:not([type=checkbox]),textarea').forEach(function (el) { if (!cfCheck(el) && !bad) bad = el; });
+    cform.querySelectorAll('input:not([type=checkbox]),textarea,#cf-ok').forEach(function (el) { if (!cfCheck(el) && !bad) bad = el; });
     if (bad) { bad.focus(); cfSay(es ? 'Revisa los campos marcados.' : 'Please check the fields marked.', 'bad'); return; }
     if (document.getElementById('cf-bot').checked) return;
     var name = document.getElementById('cf-name').value.trim(), email = document.getElementById('cf-email').value.trim(), msg = document.getElementById('cf-msg').value.trim();
@@ -1700,7 +1713,7 @@ var P = [
     }
     var btn = cform.querySelector('.send'); btn.disabled = true; cfSay(es ? 'Enviando…' : 'Sending…');
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'Portfolio: message from ' + name, from_name: 'claudialbombin.github.io', name: name, email: email, message: msg, botcheck: false }) })
+      body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'Portfolio: message from ' + name, from_name: 'claudialbombin.github.io', name: name, email: email, message: msg, consent: 'yes: privacy policy accepted on ' + new Date().toISOString(), botcheck: false }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || r.status); }); })
       .then(function () { cform.reset(); cfSay(es ? '¡Gracias! Mensaje enviado. Te contestaré pronto.' : 'Thank you! Your message is on its way. I will reply soon.', 'ok'); })
       .catch(function () { cfSay(es ? 'No se ha podido enviar. Prueba otra vez o escríbeme a claudialbombin@gmail.com.' : 'It could not be sent. Try again or write to claudialbombin@gmail.com.', 'bad'); })
@@ -1712,7 +1725,8 @@ var P = [
      visitor presses Accept. Set GOATCOUNTER to your site code to turn it on. */
   var GOATCOUNTER = ''; // [RELLENAR: código de GoatCounter, p. ej. 'claudialbombin' para https://claudialbombin.goatcounter.com]
   var ck = document.getElementById('consent'), ckOpen = document.getElementById('ckOpen'), gc = { loaded: false, on: false };
-  function getConsent() { try { return localStorage.getItem('cl-consent'); } catch (e) { return null; } }
+  var CONSENT_DAYS = 365; // the answer is remembered for 12 months, then asked again
+  function getConsent() { try { var c = JSON.parse(localStorage.getItem('cl-consent') || 'null'); return c && (Date.now() - c.t) < CONSENT_DAYS * 864e5 ? c.v : null; } catch (e) { return null; } }
   function trackView() {
     if (!gc.on || !window.goatcounter || !window.goatcounter.count) return;
     window.goatcounter.count({ path: '/' + location.hash.replace(/^#\/?/, ''), title: document.title });
@@ -1724,7 +1738,7 @@ var P = [
     sc.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER + '.goatcounter.com/count'); sc.onload = trackView;
     document.head.appendChild(sc);
   }
-  function answerConsent(v) { try { localStorage.setItem('cl-consent', v); } catch (e) {} ck.hidden = true; if (v === 'yes') loadCounter(); else gc.on = false; }
+  function answerConsent(v) { try { localStorage.setItem('cl-consent', JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} ck.hidden = true; if (v === 'yes') loadCounter(); else gc.on = false; }
   if (GOATCOUNTER) {
     ckOpen.hidden = false;
     ckOpen.addEventListener('click', function () { ck.hidden = false; ck.querySelector('[data-consent="no"]').focus(); });
@@ -1739,7 +1753,7 @@ var P = [
   function viewMeta(h) {
     if (h[0] === 'works' && h[1]) { var p = P.filter(function (x) { return x.slug === h[1]; })[0]; if (p) return setMeta(p.name, p.name + ': ' + L(p.short)); }
     if (h[0] === 'works') return setMeta(lang === 'es' ? 'Trabajos' : 'Works', lang === 'es' ? 'Proyectos de Claudia Lopez en modelización cuantitativa, simulación y software, cada uno con su pregunta, método, cifras y límites.' : 'Projects by Claudia Lopez in quantitative modelling, simulation and software, each with its question, method, numbers and limits.');
-    if (isLegal(h[0])) return setMeta(L(LEGAL[h[0]].t), L(LEGAL[h[0]].lead));
+    if (isLegal(h[0])) { var lg = LEGAL[LEGAL_ALIAS[h[0]]]; return setMeta(L(lg.t), L(lg.lead)); }
     if (h[0] === 'about') return setMeta(lang === 'es' ? 'Sobre mí' : 'About', lang === 'es' ? 'Claudia Lopez: formación, experiencia, debate, idiomas y herramientas.' : 'Claudia Lopez: education, experience, debating, languages and tools.');
     setMeta('', '');
   }

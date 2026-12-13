@@ -26,6 +26,7 @@ p.big{font:400 clamp(1.8rem,5vw,3.6rem)/1.05 "Instrument Serif","Times New Roman
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--ink);border-radius:999px;padding:14px 24px;margin-top:36px;background:var(--ink);color:var(--bg);text-decoration:none}
 .pill:hover{background:transparent;color:var(--ink)}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.foot nav{display:flex;gap:18px}.foot a{padding-block:12px}
 .es{display:none} html[lang=es] .es{display:revert} html[lang=es] .en{display:none}
 </style>
 <script>if((navigator.language||'').toLowerCase().indexOf('es')===0){document.documentElement.lang='es';document.title='Página no encontrada · Claudia Lopez'}</script>
@@ -37,6 +38,6 @@ p.big{font:400 clamp(1.8rem,5vw,3.6rem)/1.05 "Instrument Serif","Times New Roman
   <p class="big"><span class="en">This page does not exist, or it moved.</span><span class="es">Esta página no existe o se ha movido.</span></p>
   <a class="pill mono" href="/"><span class="en">Back to the home page →</span><span class="es">Volver al inicio →</span></a>
 </main>
-<footer class="mono" style="color:var(--mute)">®2026</footer>
+<footer class="mono foot" style="color:var(--mute)"><nav aria-label="Legal"><a href="/#/privacy"><span class="en">Privacy</span><span class="es">Privacidad</span></a><a href="/#/legal"><span class="en">Legal notice</span><span class="es">Aviso legal</span></a></nav><span>®2026</span></footer>
 </body>
 </html>
