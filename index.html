@@ -14,6 +14,7 @@
 <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/roboto-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/portrait.webp" as="image" type="image/webp" fetchpriority="high">
 <style>
 /* Self-hosted fonts (Instrument Serif and Inter: SIL OFL 1.1; Roboto Mono: Apache 2.0) */
 @font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-serif-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -479,7 +480,7 @@ var P = [
         { p: { en: 'yfinance is an unofficial wrapper, not a contractual feed, so its version is pinned; Yahoo has undocumented rate limits and restricts the data to personal and research use. Data is end-of-day and historical. It is a portfolio project, not an investment tool.', es: 'yfinance es un envoltorio no oficial, no un feed contractual, así que su versión está fijada; Yahoo tiene límites de peticiones no documentados y restringe los datos a uso personal y de investigación. Los datos son de cierre e históricos. Es un proyecto de portfolio, no una herramienta de inversión.' } } ] }
     ] },
 
-  { slug: 'salchi-helper', name: 'Salchi', art: 'salchi', img: 'assets/salchi.jpg', imgBg: '#FFF7EA', repo: 'salchi-helper', get: 'https://claudialbombin.github.io/salchi-helper/#get-salchi', live: 'https://claudialbombin.github.io/salchi-helper/', cat: 'software',
+  { slug: 'salchi-helper', name: 'Salchi', art: 'salchi', img: 'assets/salchi.webp', imgBg: '#FFF7EA', repo: 'salchi-helper', get: 'https://claudialbombin.github.io/salchi-helper/#get-salchi', live: 'https://claudialbombin.github.io/salchi-helper/', cat: 'software',
     short: { en: 'A floating dachshund that keeps your to-do list in sight, on Mac, Windows and Linux.', es: 'Un salchicha flotante que mantiene tu lista de tareas a la vista, en Mac, Windows y Linux.' },
     lead: { en: 'Checking your to-do list shouldn’t be another to-do. Salchi is a tiny dachshund that sits on top of everything on your screen, typing at its laptop. The sticky note on the laptop shows how many tasks are left. Hover over it and the whole list opens.', es: 'Mirar tu lista de tareas no debería ser otra tarea. Salchi es un pequeño perro salchicha que se queda encima de todo lo que hay en tu pantalla, tecleando en su portátil. El pósit del portátil dice cuántas tareas quedan. Pasa el ratón por encima y se abre la lista entera.' },
     type: { en: 'Personal project · released', es: 'Proyecto personal · publicado' }, stack: 'Swift · Electron · Notion API · Apps Script', methods: 'Desktop apps · Product design · Illustration',
@@ -529,7 +530,7 @@ var P = [
         { p: { en: 'It uses plain ES modules with no framework and no build step. The exact solver is ported to JavaScript and checked against the Python values to 10⁻⁶. The Python and C implementations are tested against each other, with CI across all three languages.', es: 'Usa módulos ES sin framework ni compilación. El solver exacto está portado a JavaScript y comprobado con los valores de Python hasta 10⁻⁶. Las implementaciones de Python y C se comprueban entre sí, con integración continua en los tres lenguajes.' } } ] }
     ] },
 
-  { slug: 'pawmodoro', name: 'Pawmodoro', art: 'paw', img: 'assets/pawmodoro.jpg', imgBg: '#F5F0FE', repo: 'Pawmodoro', get: 'https://claudialbombin.github.io/Pawmodoro/#download', live: 'https://claudialbombin.github.io/Pawmodoro/', cat: 'software',
+  { slug: 'pawmodoro', name: 'Pawmodoro', art: 'paw', img: 'assets/pawmodoro.webp', imgBg: '#F5F0FE', repo: 'Pawmodoro', get: 'https://claudialbombin.github.io/Pawmodoro/#download', live: 'https://claudialbombin.github.io/Pawmodoro/', cat: 'software',
     short: { en: 'A desktop cat (or dog) that taps along while you type, runs your focus timer and nudges you off distracting tabs.', es: 'Un gato (o perro) de escritorio que teclea contigo, lleva tu temporizador de concentración y te aparta de las pestañas que distraen.' },
     lead: { en: 'Pawmodoro is a tiny pal that lives in a corner of your screen while you work. It taps a paw on every key you press, runs a Pomodoro-style timer from a clock on its desk, shakes its head at distracting tabs and curls up for a nap when it is time for a break. It is free, works fully offline and never reads what you type.', es: 'Pawmodoro es un pequeño compañero que vive en una esquina de tu pantalla mientras trabajas. Da un toque con la pata cada vez que pulsas una tecla, lleva un temporizador estilo Pomodoro desde un reloj en su mesa, niega con la cabeza ante las pestañas que distraen y se acurruca a dormir cuando toca descansar. Es gratis, funciona sin conexión y nunca lee lo que escribes.' },
     type: { en: 'Personal project · released', es: 'Proyecto personal · publicado' }, stack: 'Electron · Node.js · uiohook-napi · Web Audio · GitHub Actions', methods: 'Desktop apps · OS automation · Procedural SVG',
@@ -1106,7 +1107,7 @@ var P = [
   var SL = '<svg aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="P__" width="24" height="16" patternUnits="userSpaceOnUse"><line x1="8" y1="15" x2="14" y2="1" stroke="currentColor" stroke-width="1.5"/></pattern></defs><rect width="100%" height="16" fill="url(#P__)"/></svg>', slashN = 0;
   function slashes(label) { slashN++; var s = SL.replace(/P__/g, 'P' + slashN + 'a'), s2 = SL.replace(/P__/g, 'P' + slashN + 'b'); return '<div class="slashes">' + s + (label ? '<span class="mono">' + label + '</span>' + s2 : '') + '</div>'; }
   function idx(i) { return '/' + (i < 9 ? '0' : '') + (i + 1); }
-  function cover(p) { return p.img ? '<img src="' + p.img + '" alt="' + p.name + '" decoding="async">' : '<canvas data-art="' + p.art + '" data-seed="0" role="img" aria-label="' + p.name + '"></canvas>'; }
+  function cover(p, eager) { return p.img ? '<img src="' + p.img + '" alt="' + p.name + '" ' + (eager ? '' : 'loading="lazy" ') + 'decoding="async">' : '<canvas data-art="' + p.art + '" data-seed="0" role="img" aria-label="' + p.name + '"></canvas>'; }
   function coverStyle(p) { return p.imgBg ? ' style="background:' + p.imgBg + '"' : ''; }
   function cardHTML(p) {
     var i = P.indexOf(p);
@@ -1114,8 +1115,8 @@ var P = [
       '<div class="cap"><span class="mono idx">' + idx(i) + '</span><span class="mono">' + p.name + '</span></div><p class="sub">' + L(p.short) + '</p></a>';
   }
   function fmtDate(d) { var m = +d.slice(5, 7) - 1; return (lang === 'es' ? ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])[m] + ' ' + d.slice(0, 4); }
-  function strip(list, cls) { return '<div class="strip' + (cls ? ' ' + cls : '') + '">' + list.map(function (x) { return '<figure data-photo>' + img('assets/' + x[0] + '.jpg', x[1]) + '</figure>'; }).join('') + '</div>'; }
-  function img(src, alt, cls) { return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + src + '" alt="' + alt + '" decoding="async" onerror="var t=this.closest(\'[data-photo]\');if(t)t.remove()">'; }
+  function strip(list, cls) { return '<div class="strip' + (cls ? ' ' + cls : '') + '">' + list.map(function (x) { return '<figure data-photo>' + img('assets/' + x[0] + '.webp', x[1]) + '</figure>'; }).join('') + '</div>'; }
+  function img(src, alt, cls, eager) { return '<img ' + (cls ? 'class="' + cls + '" ' : '') + 'src="' + src + '" alt="' + alt + '" ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" onerror="var t=this.closest(\'[data-photo]\');if(t)t.remove()">'; }
 
   var T = {
     intro: { en: 'Claudia Lopez is a Spanish engineering student and debater based in Madrid, studying Mathematical Engineering and AI and building stochastic models for finance.', es: 'Claudia Lopez es una estudiante de ingeniería y debatiente española afincada en Madrid: estudia Ingeniería Matemática e IA y construye modelos estocásticos para finanzas.' },
@@ -1210,7 +1211,7 @@ var P = [
   var SKILLS = ['Python', 'C', 'SQL', 'JavaScript', 'C#', 'LaTeX', 'MATLAB', 'NumPy', 'Pandas', 'scikit-learn', 'Jupyter', 'Streamlit', 'Plotly', 'Tableau', 'Flask', 'Swift', 'Electron', 'Unity', 'OpenCV', 'Gurobi', 'SQLite', 'Firestore', 'MySQL', 'MongoDB', 'Neo4j', 'SciPy', 'matplotlib', 'pytest', 'Jest', 'GitHub Actions', 'Qiskit', 'Monte Carlo', 'MDP', 'Gaussian Processes', 'Particle filters', 'MILP', 'Computer vision', 'QUBO'];
   function marquee() { var one = SKILLS.map(function (x) { return '<span>' + x + '</span><i>/</i>'; }).join(''); return '<div class="marq" aria-hidden="true"><div class="marq-t">' + one + one + '</div></div>'; }
   var PV = { 'WUDC Panama 2025': 'debate-stage', 'BP Asun Almajano 2025': 'debate-podium', 'National Tournament of Madrid 2024': 'debate-chamber', 'BP Regenta 2025': 'debate-prep', 'Liga de Debate · 42 Madrid': 'about-stairs', 'ICAI · Comillas': 'out-group' };
-  function pvAttr(n, edu) { var k = typeof n === 'string' ? n : n.en, f = edu && k === 'ICAI · Comillas' ? 'speaking' : PV[k]; return f ? ' data-img="assets/' + f + '.jpg"' : ''; }
+  function pvAttr(n, edu) { var k = typeof n === 'string' ? n : n.en, f = edu && k === 'ICAI · Comillas' ? 'speaking' : PV[k]; return f ? ' data-img="assets/' + f + '.webp"' : ''; }
   function homeView() {
     var pillars = T.pillars.map(function (p) { return '<div><h4 class="pl-h">' + L(p.h) + '</h4><p>' + L(p.p) + '</p></div>'; }).join('');
     var nums = T.nums.map(function (n) { return '<div><b>' + n.v + '</b><span>' + L(n.d) + '</span></div>'; }).join('');
@@ -1218,7 +1219,7 @@ var P = [
     var recent = RECENT.map(function (r) { return '<li><a class="nm" href="' + (r.s ? '#/works/' + r.s : GH + r.r) + '"' + (r.s ? '' : ' target="_blank" rel="noopener"') + '>' + r.n + '</a><span class="mono dt">' + fmtDate(r.d) + '</span><span class="mono rl">' + L(r.t) + '</span></li>'; }).join('');
     return '<div class="wrap">' +
       '<section class="hero"><h1 class="h-name">Claudia<br>Lopez</h1><h2 class="h-tag">' + L(T.tag) + '</h2><p class="mono intro">' + L(T.intro) + '</p>' +
-      '<div class="hero-photo"><div class="arch" data-photo><div class="ph-fallback" aria-hidden="true">CL</div>' + img('assets/portrait.jpg', 'Claudia Lopez') + '</div><div class="side mono"><span>Madrid <span id="clock"></span></span><span class="muted">40.4168° N, 3.7038° W</span></div></div></section>' +
+      '<div class="hero-photo"><div class="arch" data-photo><div class="ph-fallback" aria-hidden="true">CL</div>' + img('assets/portrait.webp', 'Portrait of Claudia Lopez', '', true) + '</div><div class="side mono"><span>Madrid <span id="clock"></span></span><span class="muted">40.4168° N, 3.7038° W</span></div></div></section>' +
       slashes() +
       '<section class="sec" id="works" style="padding-top:0"><div class="sec-h"><h3 class="h3">' + L(T.works) + '</h3></div><div class="grid">' + P.slice(0, 10).map(cardHTML).join('') + '</div>' +
       '<a class="pill-link" href="#/works"><span class="pill">' + L(T.all) + ' →</span></a></section>' + marquee() +
@@ -1228,7 +1229,7 @@ var P = [
       slashes() +
       '<section class="sec" style="padding-top:0"><div class="sec-h"><h3 class="h3">' + L(T.lab) + '</h3></div>' + simHTML() + '<p class="note">' + L(T.play) + '</p></section>' +
       slashes() +
-      '<section class="two"><div class="photo" data-photo>' + img('assets/speaking.jpg', 'Claudia Lopez speaking at a lectern at Universidad Pontificia Comillas') + '<span class="mono photo-cap">' + L(T.speakCap) + '</span></div><div><h3 class="h3">' + L(T.speakH) + '</h3><p class="big-p">' + L(T.speakP) + '</p></div></section>' +
+      '<section class="two"><div class="photo" data-photo>' + img('assets/speaking.webp', 'Claudia Lopez speaking at a lectern at Universidad Pontificia Comillas') + '<span class="mono photo-cap">' + L(T.speakCap) + '</span></div><div><h3 class="h3">' + L(T.speakH) + '</h3><p class="big-p">' + L(T.speakP) + '</p></div></section>' +
       slashes() +
       '<section class="cols"><div><h3 class="h3" style="margin-bottom:26px">' + L(T.nowH) + '</h3><ul class="rows">' + now + '</ul></div><div><h3 class="h3" style="margin-bottom:26px">' + L(T.recentH) + '</h3><ul class="rows" id="recent">' + recent + '</ul><p class="mono muted" id="recent-upd" style="margin:12px 0 0">' + L(T.updated) + ' · ' + fmtDate(RECENT[0].d) + '</p></div></section>' +
       slashes() +
@@ -1249,7 +1250,7 @@ var P = [
 
   function aboutView() {
     var words = (lang === 'es' ? T.wordsEs : T.words).join('<br>');
-    var tiles = '<div class="tile t1" data-photo>' + img('assets/about-gallery.jpg', '', 'tile-img') + '</div><div class="tile t3" data-photo>' + img('assets/about-stairs.jpg', '', 'tile-img') + '</div><div class="tile t5" data-photo>' + img('assets/about-headshot.jpg', '', 'tile-img') + '</div>' +
+    var tiles = '<div class="tile t1" data-photo>' + img('assets/about-gallery.webp', '', 'tile-img') + '</div><div class="tile t3" data-photo>' + img('assets/about-stairs.webp', '', 'tile-img') + '</div><div class="tile t5" data-photo>' + img('assets/about-headshot.webp', '', 'tile-img') + '</div>' +
       ['option', 'qubo', 'lorenz'].map(function (a, i) { return '<div class="tile t' + [2, 4, 6][i] + '"><canvas data-art="' + a + '" data-seed="' + (i + 3) + '" aria-hidden="true"></canvas></div>'; }).join('');
     var exp = EXP.map(function (e) { return '<li' + pvAttr(e.n) + '><span class="nm">' + e.n + '</span><span class="mono dt">' + e.d + (e.d.slice(-1) === '–' ? ' ' + L(T.ongoing) : '') + '</span>' + (e.r ? '<span class="mono rl">' + L(e.r) + '</span>' : '') + (e.x ? '<span class="ds">' + L(e.x) + '</span>' : '') + '</li>'; }).join('');
     var row = function (x, edu) { return '<li' + pvAttr(x.n, edu === true) + '><span class="nm">' + L(x.n) + '</span>' + (x.d ? '<span class="mono dt">' + L(x.d) + '</span>' : '') + '<span class="mono rl">' + L(x.r) + '</span></li>'; };
@@ -1260,7 +1261,7 @@ var P = [
       '<div class="bio-grid"><div><span class="mono bio-k">01 — ' + L(T.bioK1) + '</span><p>' + L(T.bio2) + '</p></div><div><span class="mono bio-k">02 — ' + L(T.bioK2) + '</span><p>' + L(T.bio3) + '</p></div></div>' +
       '<blockquote class="bio-q">' + L(T.bioQ) + '</blockquote></section>' + marquee() +
       slashes() +
-      '<section class="two rev"><div><h3 class="h3" style="margin-bottom:22px">' + L(T.howH) + '</h3>' + how + '</div><div class="photo" data-photo>' + img('assets/about-studio.jpg', 'Claudia Lopez') + '</div></section>' +
+      '<section class="two rev"><div><h3 class="h3" style="margin-bottom:22px">' + L(T.howH) + '</h3>' + how + '</div><div class="photo" data-photo>' + img('assets/about-studio.webp', 'Claudia Lopez') + '</div></section>' +
       slashes() +
       '<section class="cols"><div><h3 class="h3" style="margin-bottom:26px">' + L(T.exp) + '</h3><ul class="rows">' + exp + '</ul></div>' +
       '<div><h3 class="h3" style="margin-bottom:26px">' + L(T.edu) + '</h3><ul class="rows">' + EDU.map(function (x) { return row(x, true); }).join('') + '</ul>' +
@@ -1288,7 +1289,7 @@ var P = [
     var figs = p.figs.length ? '<div class="figs">' + p.figs.map(function (f) { return '<div><b>' + f.v + '</b><span>' + L(f.d) + '</span></div>'; }).join('') + '</div>' : '';
     var links = (p.repo ? '<a class="pill-link" href="' + GH + p.repo + '" target="_blank" rel="noopener"><span class="pill">' + L(T.repoBtn) + ' ↗</span></a>' : '') + (p.live ? ' <a class="pill-link" href="' + p.live + '" target="_blank" rel="noopener"><span class="pill">' + L(T.liveBtn) + ' ↗</span></a>' : '');
     var secs = p.secs.map(function (s) { return '<section class="cs"><h2 class="cs-l">' + L(s.h) + '</h2><div class="cs-r">' + s.b.map(blk).join('') + '</div></section>'; }).join('');
-    return '<div class="wrap detail"><div class="ph wide' + '"' + coverStyle(p) + '>' + cover(p) + '</div>' + (p.img ? '' : '<p class="mono cap-note">' + L(T.artNote) + '</p>') +
+    return '<div class="wrap detail"><div class="ph wide' + '"' + coverStyle(p) + '>' + cover(p, true) + '</div>' + (p.img ? '' : '<p class="mono cap-note">' + L(T.artNote) + '</p>') +
       (p.get ? '<div class="dt-head"><h1 class="dt-title">' + p.name + '</h1><a class="pill-link dt-get" href="' + p.get + '" target="_blank" rel="noopener"><span class="pill">' + L(T.getBtn) + ' ↓</span></a></div>' : '<h1 class="dt-title">' + p.name + '</h1>') + '<p class="lead">' + L(p.lead) + '</p>' + meta + figs +
       '<div class="cs-wrap">' + secs + '</div>' + links +
       '<a class="next" href="#/works/' + nx.slug + '"><div class="pill-title">' + L(T.next) + '</div><span class="mono">' + idx((i + 1) % P.length) + ' ' + nx.name + '</span></a></div>';
