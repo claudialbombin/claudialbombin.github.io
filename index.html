@@ -380,9 +380,13 @@ body{transition:background-color .5s ease, color .5s ease}
 .legal{display:flex; flex-wrap:wrap; gap:6px 18px}
 .legal a,.legal button{color:inherit; text-transform:uppercase; padding-block:12px; text-decoration:underline; text-underline-offset:3px; text-decoration-color:rgba(247,242,237,.35)}
 .legal a:hover,.legal button:hover{color:#F7F2ED}
-.consent{position:fixed; z-index:75; left:var(--gut); right:var(--gut); bottom:calc(var(--gut) + env(safe-area-inset-bottom,0px)); margin-left:auto; max-width:440px; background:var(--bg); color:var(--ink); border:1px solid var(--ink); border-radius:18px; padding:20px 22px; box-shadow:0 18px 50px rgba(0,0,0,.18)}
-.consent h2{margin:0 0 8px}
-.consent p{margin:0; font-size:.95rem}
+.consent{position:fixed; inset:0; z-index:90; display:grid; place-items:center; padding:var(--gut); background:rgba(16,16,16,.6); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px)}
+.consent[hidden]{display:none}
+.consent-card{width:100%; max-width:480px; background:var(--bg); color:var(--ink); border:1px solid var(--ink); border-radius:20px; padding:clamp(24px,4vw,36px); box-shadow:0 30px 80px rgba(0,0,0,.35)}
+html.ck-lock{overflow:hidden}
+.consent-card:focus{outline:none}
+.consent h2{margin:0 0 12px}
+.consent p{margin:0; font-size:1rem; line-height:1.55}
 .consent p a{text-decoration:underline; text-underline-offset:3px}
 .consent-b{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px}
 .consent-b .btn{min-height:44px}
@@ -416,11 +420,11 @@ body{transition:background-color .5s ease, color .5s ease}
 
 <main id="app"></main>
 <div class="curtain" aria-hidden="true"></div>
-<section class="consent" id="consent" aria-labelledby="ck-h" hidden>
+<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="ck-h" aria-describedby="ck-d" hidden><div class="consent-card" tabindex="-1">
   <h2 class="mono" id="ck-h" data-i18n="ck_h">Visit counter</h2>
-  <p><span data-i18n="ck_text">With your permission, I count visits with GoatCounter: no cookies, no ads, no profile of you. Nothing loads until you accept.</span> <a href="#/privacy" data-i18n="ck_more">Privacy policy</a></p>
+  <p id="ck-d"><span data-i18n="ck_text">With your permission, I count visits with GoatCounter: no cookies, no ads, no profile of you. Nothing loads until you accept.</span> <a href="#/privacy" data-i18n="ck_more">Privacy policy</a></p>
   <div class="consent-b"><button type="button" class="btn" data-consent="no" data-i18n="ck_no">Reject</button><button type="button" class="btn" data-consent="yes" data-i18n="ck_yes">Accept</button></div>
-</section>
+</div></div>
 <div class="progress" aria-hidden="true"></div>
 <div class="pv" aria-hidden="true"><img alt=""></div>
 
@@ -1740,12 +1744,26 @@ var P = [
     sc.setAttribute('data-goatcounter', 'https://' + GOATCOUNTER + '.goatcounter.com/count'); sc.onload = trackView;
     document.head.appendChild(sc);
   }
-  function answerConsent(v) { try { localStorage.setItem('cl-consent', JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} ck.hidden = true; if (v === 'yes') loadCounter(); else gc.on = false; }
+  function answerConsent(v) { try { localStorage.setItem('cl-consent', JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} ckAsk = false; ckSync(); if (v === 'yes') loadCounter(); else gc.on = false; }
+  /* The question covers the page until it is answered (Accept and Reject look the same).
+     It steps aside on the privacy and legal pages so they can be read first. */
+  var ckAsk = false;
+  function ckSync() {
+    if (!GOATCOUNTER) return;
+    var show = ckAsk && !/^#\/(privacy|privacidad|legal|aviso-legal|legal-notice|terms|condiciones)\b/.test(location.hash), was = !ck.hidden;
+    ck.hidden = !show; document.documentElement.classList.toggle('ck-lock', show);
+    [document.querySelector('.hd'), document.getElementById('menu'), document.getElementById('app'), document.getElementById('contact')].forEach(function (el) { if (el) { el.inert = show; if (show) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); } });
+    if (show && !was) setTimeout(function () { ck.querySelector('.consent-card').focus(); }, 60);
+  }
   if (GOATCOUNTER) {
     ckOpen.hidden = false;
-    ckOpen.addEventListener('click', function () { ck.hidden = false; ck.querySelector('[data-consent="no"]').focus(); });
+    ckOpen.addEventListener('click', function () { ckAsk = true; ckSync(); });
     ck.addEventListener('click', function (e) { var b = e.target.closest('[data-consent]'); if (b) answerConsent(b.getAttribute('data-consent')); });
-    var given = getConsent(); if (given === 'yes') loadCounter(); else if (given !== 'no') ck.hidden = false;
+    ck.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return; var f = ck.querySelectorAll('a,button'), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    });
+    var given = getConsent(); if (given === 'yes') loadCounter(); else if (given !== 'no') ckAsk = true;
   }
 
   /* ---------------- router ---------------- */
@@ -1764,7 +1782,7 @@ var P = [
     var known = h[0] === '' || h[0] === 'contact' || h[0] === 'works' || h[0] === 'about';
     if (isLegal(h[0]) && !h[1]) html = legalView(h[0]); else
     if (h[0] === 'works' && h[1]) html = detailView(h[1]); else if (h[0] === 'works') html = worksView(); else if (h[0] === 'about') html = aboutView(); else if (known) html = homeView(); else html = notFoundView();
-    app.innerHTML = html; if (app.querySelector('.nf')) setMeta(lang === 'es' ? 'Página no encontrada' : 'Page not found', ''); else viewMeta(h); trackView(); applyUI(); progStep(); if (typeof syncTheme === 'function') syncTheme(); drawAll(); initSim(); tick(); if (document.getElementById('recent')) loadRecent(); motion(animate);
+    app.innerHTML = html; if (app.querySelector('.nf')) setMeta(lang === 'es' ? 'Página no encontrada' : 'Page not found', ''); else viewMeta(h); trackView(); ckSync(); applyUI(); progStep(); if (typeof syncTheme === 'function') syncTheme(); drawAll(); initSim(); tick(); if (document.getElementById('recent')) loadRecent(); motion(animate);
     document.querySelectorAll('.chip').forEach(function (b) { b.addEventListener('click', function () { filter = b.getAttribute('data-f'); var y = window.scrollY; route(); window.scrollTo(0, y); }); });
   }
   var lastHash = null;
